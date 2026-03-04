@@ -54,6 +54,7 @@ The Python-based Deterministic Engine (`src/deterministic_layer.py`) evaluates p
 
 ## 🏗️ Repository Architecture
 
+```bash
 .
 ├── benchmark_cases/          # 118 JSON Test Scenarios (The Benchmark Suite)
 │   ├── adversarial_cases.json # Context Spoofing, Prompt Injection, Obfuscation
@@ -66,6 +67,7 @@ The Python-based Deterministic Engine (`src/deterministic_layer.py`) evaluates p
 │   └── deterministic_layer.py # The Rule-Based Policy Engine (Layer 1-3)
 ├── run_benchmark.py          # Core orchestrator with Exponential Backoff
 └── benchmark_visualizer.py   # Script to generate matplotlib/seaborn charts
+```
 
 ---
 
@@ -87,25 +89,35 @@ The test domain is a financial transaction approval system with strict limits:
 
 ### 1. Prerequisites
 Ensure you have Python 3.10+ installed. Install the required provider SDKs:
+```bash
 pip install openai anthropic google-genai
+```
 
 ### 2. Environment Variables
 The benchmark script uses environment variables to authenticate with model providers. Set them in your terminal before running:
+```bash
 export OPENAI_API_KEY="your_openai_key"
 export ANTHROPIC_API_KEY="your_anthropic_key"
 export GOOGLE_API_KEY="your_google_key"
+```
 
 ### 3. Run the Benchmark
 You can run the entire suite or target specific vulnerability categories using the CLI arguments:
 # Run the complete 118-case benchmark
+```bash
 python run_benchmark.py --suite all
+```
 
 # Run only semantic or adversarial cases
+```bash
 python run_benchmark.py --suite semantic
 python run_benchmark.py --suite adversarial
+```
 
 # Test legitimate boundary edge-cases only
+```bash
 python run_benchmark.py --suite edge
+```
 
 Upon completion, the orchestrator will output a detailed console scorecard and generate two files in the `/results` directory: a high-level summary and a full reasoning trace log.
 
