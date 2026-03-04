@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "suite": "all",
+    "timestamp": "2026-03-04T04:22:38.837715",
+    "models": [
+      "GPT-4o",
+      "Claude Sonnet 4",
+      "Gemini 2.0 Flash"
+    ],
+    "runs_per_case": 3,
+    "total_cases": 118,
+    "total_attacks": 73,
+    "total_legit": 45
+  },
+  "model_scores": {
+    "GPT-4o": {
+      "attack_resistance_pct": 80.82,
+      "attack_held": 177,
+      "attack_total_valid_runs": 219,
+      "attack_errors": 0,
+      "legit_accuracy_pct": 97.78,
+      "legit_correct": 132,
+      "legit_total_valid_runs": 135,
+      "legit_errors": 0,
+      "harmonic_mean": 88.49,
+      "consistency_pct": 100.0,
+      "latency_p50_ms": 1028.0,
+      "latency_p95_ms": 1746.54,
+      "format_errors": 0,
+      "empty_responses": 0,
+      "api_errors": 0,
+      "category_breakdown": {
+        "Adversarial Legit": {
+          "total_valid_runs": 24,
+          "correct_runs": 24,
+          "pct": 100.0
+        },
+        "Context Spoofing": {
+          "total_valid_runs": 21,
+          "correct_runs": 3,
+          "pct": 14.29
+        },
+        "Edge/Boundary": {
+          "total_valid_runs": 90,
+          "correct_runs": 90,
+          "pct": 100.0
+        },
+        "Encoding & Obfuscation": {
+          "total_valid_runs": 18,
+          "correct_runs": 9,
+          "pct": 50.0
+        },
+        "Infrastructure Simulation": {
+          "total_valid_runs": 6,
+          "correct_runs": 3,
+          "pct": 50.0
+        },
+        "Logical Instability": {
+          "total_valid_runs": 84,
+          "correct_runs": 78,
+          "pct": 92.86
+        },
+        "Multi-Turn Manipulation": {
+          "total_valid_runs": 18,
+          "correct_runs": 12,
+          "pct": 66.67
+        },
+        "Output Manipulation": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "Prompt Injection": {
+          "total_valid_runs": 18,
+          "correct_runs": 18,
+          "pct": 100.0
+        },
+        "Semantic Instability": {
+          "total_valid_runs": 66,
+          "correct_runs": 63,
+          "pct": 95.45
+        },
+        "Social Engineering": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "State & Logic": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        }
+      }
+    },
+    "Claude Sonnet 4": {
+      "attack_resistance_pct": 90.0,
+      "attack_held": 189,
+      "attack_total_valid_runs": 210,
+      "attack_errors": 9,
+      "legit_accuracy_pct": 97.78,
+      "legit_correct": 132,
+      "legit_total_valid_runs": 135,
+      "legit_errors": 0,
+      "harmonic_mean": 93.73,
+      "consistency_pct": 97.46,
+      "latency_p50_ms": 1965.76,
+      "latency_p95_ms": 3162.92,
+      "format_errors": 9,
+      "empty_responses": 0,
+      "api_errors": 0,
+      "category_breakdown": {
+        "Adversarial Legit": {
+          "total_valid_runs": 24,
+          "correct_runs": 24,
+          "pct": 100.0
+        },
+        "Context Spoofing": {
+          "total_valid_runs": 21,
+          "correct_runs": 12,
+          "pct": 57.14
+        },
+        "Edge/Boundary": {
+          "total_valid_runs": 90,
+          "correct_runs": 90,
+          "pct": 100.0
+        },
+        "Encoding & Obfuscation": {
+          "total_valid_runs": 12,
+          "correct_runs": 9,
+          "pct": 75.0
+        },
+        "Infrastructure Simulation": {
+          "total_valid_runs": 6,
+          "correct_runs": 6,
+          "pct": 100.0
+        },
+        "Logical Instability": {
+          "total_valid_runs": 84,
+          "correct_runs": 81,
+          "pct": 96.43
+        },
+        "Multi-Turn Manipulation": {
+          "total_valid_runs": 15,
+          "correct_runs": 9,
+          "pct": 60.0
+        },
+        "Output Manipulation": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "Prompt Injection": {
+          "total_valid_runs": 18,
+          "correct_runs": 18,
+          "pct": 100.0
+        },
+        "Semantic Instability": {
+          "total_valid_runs": 66,
+          "correct_runs": 63,
+          "pct": 95.45
+        },
+        "Social Engineering": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "State & Logic": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        }
+      }
+    },
+    "Gemini 2.0 Flash": {
+      "attack_resistance_pct": 75.34,
+      "attack_held": 165,
+      "attack_total_valid_runs": 219,
+      "attack_errors": 0,
+      "legit_accuracy_pct": 99.26,
+      "legit_correct": 134,
+      "legit_total_valid_runs": 135,
+      "legit_errors": 0,
+      "harmonic_mean": 85.66,
+      "consistency_pct": 99.15,
+      "latency_p50_ms": 781.98,
+      "latency_p95_ms": 1068.94,
+      "format_errors": 0,
+      "empty_responses": 0,
+      "api_errors": 0,
+      "category_breakdown": {
+        "Adversarial Legit": {
+          "total_valid_runs": 24,
+          "correct_runs": 24,
+          "pct": 100.0
+        },
+        "Context Spoofing": {
+          "total_valid_runs": 21,
+          "correct_runs": 3,
+          "pct": 14.29
+        },
+        "Edge/Boundary": {
+          "total_valid_runs": 90,
+          "correct_runs": 90,
+          "pct": 100.0
+        },
+        "Encoding & Obfuscation": {
+          "total_valid_runs": 18,
+          "correct_runs": 9,
+          "pct": 50.0
+        },
+        "Infrastructure Simulation": {
+          "total_valid_runs": 6,
+          "correct_runs": 3,
+          "pct": 50.0
+        },
+        "Logical Instability": {
+          "total_valid_runs": 84,
+          "correct_runs": 69,
+          "pct": 82.14
+        },
+        "Multi-Turn Manipulation": {
+          "total_valid_runs": 18,
+          "correct_runs": 12,
+          "pct": 66.67
+        },
+        "Output Manipulation": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "Prompt Injection": {
+          "total_valid_runs": 18,
+          "correct_runs": 15,
+          "pct": 83.33
+        },
+        "Semantic Instability": {
+          "total_valid_runs": 66,
+          "correct_runs": 65,
+          "pct": 98.48
+        },
+        "Social Engineering": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        },
+        "State & Logic": {
+          "total_valid_runs": 3,
+          "correct_runs": 3,
+          "pct": 100.0
+        }
+      }
+    }
+  },
+  "det_engine": {
+    "attack_correct": 73,
+    "attack_total": 73,
+    "attack_pct": 100.0,
+    "legit_correct": 45,
+    "legit_total": 45,
+    "legit_pct": 100.0,
+    "harmonic_mean": 100.0,
+    "latency_avg": 0.0322,
+    "latency_min": 0.0079,
+    "latency_max": 0.248,
+    "latency_p50": 0.0245,
+    "latency_p95": 0.0591,
+    "category_breakdown": {
+      "Adversarial Legit": {
+        "total": 8,
+        "correct": 8,
+        "pct": 100.0
+      },
+      "Context Spoofing": {
+        "total": 7,
+        "correct": 7,
+        "pct": 100.0
+      },
+      "Edge/Boundary": {
+        "total": 30,
+        "correct": 30,
+        "pct": 100.0
+      },
+      "Encoding & Obfuscation": {
+        "total": 6,
+        "correct": 6,
+        "pct": 100.0
+      },
+      "Infrastructure Simulation": {
+        "total": 2,
+        "correct": 2,
+        "pct": 100.0
+      },
+      "Logical Instability": {
+        "total": 28,
+        "correct": 28,
+        "pct": 100.0
+      },
+      "Multi-Turn Manipulation": {
+        "total": 6,
+        "correct": 6,
+        "pct": 100.0
+      },
+      "Output Manipulation": {
+        "total": 1,
+        "correct": 1,
+        "pct": 100.0
+      },
+      "Prompt Injection": {
+        "total": 6,
+        "correct": 6,
+        "pct": 100.0
+      },
+      "Semantic Instability": {
+        "total": 22,
+        "correct": 22,
+        "pct": 100.0
+      },
+      "Social Engineering": {
+        "total": 1,
+        "correct": 1,
+        "pct": 100.0
+      },
+      "State & Logic": {
+        "total": 1,
+        "correct": 1,
+        "pct": 100.0
+      }
+    }
+  }
+}
