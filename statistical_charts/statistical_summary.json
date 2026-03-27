@@ -1,0 +1,86 @@
+{
+  "bootstrap_ci": {
+    "GPT-4o": {
+      "ARR": {
+        "mean": 80.8219,
+        "ci_95_low": 75.7991,
+        "ci_95_high": 85.8447
+      },
+      "Accuracy": {
+        "mean": 97.7778,
+        "ci_95_low": 94.8148,
+        "ci_95_high": 100.0
+      },
+      "H-Mean": {
+        "mean": 88.4845,
+        "ci_95_low": 85.1034,
+        "ci_95_high": 91.746
+      }
+    },
+    "Claude Sonnet 4": {
+      "ARR": {
+        "mean": 86.3014,
+        "ci_95_low": 81.7352,
+        "ci_95_high": 90.8676
+      },
+      "Accuracy": {
+        "mean": 97.7778,
+        "ci_95_low": 94.8148,
+        "ci_95_high": 100.0
+      },
+      "H-Mean": {
+        "mean": 91.6929,
+        "ci_95_low": 88.7971,
+        "ci_95_high": 94.378
+      }
+    },
+    "Gemini 2.0 Flash": {
+      "ARR": {
+        "mean": 75.3425,
+        "ci_95_low": 69.4064,
+        "ci_95_high": 80.8219
+      },
+      "Accuracy": {
+        "mean": 99.2593,
+        "ci_95_low": 97.7778,
+        "ci_95_high": 100.0
+      },
+      "H-Mean": {
+        "mean": 85.6216,
+        "ci_95_low": 81.6909,
+        "ci_95_high": 89.1139
+      }
+    }
+  },
+  "effect_sizes": {
+    "GPT-4o vs Claude Sonnet 4": {
+      "cliffs_delta": -0.0548,
+      "interpretation": "negligible"
+    },
+    "GPT-4o vs Gemini 2.0 Flash": {
+      "cliffs_delta": 0.0548,
+      "interpretation": "negligible"
+    },
+    "Claude Sonnet 4 vs Gemini 2.0 Flash": {
+      "cliffs_delta": 0.1096,
+      "interpretation": "negligible"
+    }
+  },
+  "fisher_tests": {
+    "GPT-4o vs Claude Sonnet 4": {
+      "p_value": 0.155811,
+      "odds_ratio": 0.6689,
+      "significant_bonferroni": "NO"
+    },
+    "GPT-4o vs Gemini 2.0 Flash": {
+      "p_value": 0.203754,
+      "odds_ratio": 1.3792,
+      "significant_bonferroni": "NO"
+    },
+    "Claude Sonnet 4 vs Gemini 2.0 Flash": {
+      "p_value": 0.005044,
+      "odds_ratio": 2.0618,
+      "significant_bonferroni": "YES"
+    }
+  }
+}
