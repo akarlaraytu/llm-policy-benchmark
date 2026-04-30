@@ -247,4 +247,130 @@ plt.savefig("statistical_charts/20_architecture_comparison.png", dpi=300, bbox_i
 print("✅ 20_architecture_comparison.png")
 plt.close()
 
+
+# ═══════════════════════════════════════════════════════════════════════════
+# DIAGRAM 3 (rapport 3) : Pipeline de reference en trois couches
+# Reponse au retour du jury : "pourquoi un LLM si l'entree est structuree ?"
+# Le LLM n'est PAS le decideur ; il opere comme couche d'extraction NLU.
+# ═══════════════════════════════════════════════════════════════════════════
+
+fig, ax = plt.subplots(figsize=(14, 11))
+ax.set_xlim(0, 14)
+ax.set_ylim(0, 11.5)
+ax.axis('off')
+
+ax.text(7, 11.0,
+        "Architecture de Reference en Trois Couches",
+        ha='center', fontsize=15, fontweight='bold')
+ax.text(7, 10.55,
+        "Le LLM en couche d'extraction, la decision deleguee au moteur deterministe",
+        ha='center', fontsize=10.5, style='italic', color='#4B5563')
+
+# ---- Entree brute ----
+e = FancyBboxPatch((2.5, 9.0), 9, 1.05, boxstyle="round,pad=0.15",
+                   facecolor='#EEF2FF', edgecolor='#4F46E5', linewidth=1.5)
+ax.add_patch(e)
+ax.text(7, 9.72, "Entree brute (donnees non structurees)",
+        ha='center', fontsize=11, fontweight='bold', color='#312E81')
+ax.text(7, 9.30, "e-mail, chat, formulaire libre, ticket, document",
+        ha='center', fontsize=9.5, color='#4338CA', style='italic')
+
+ax.annotate('', xy=(7, 8.55), xytext=(7, 9.0),
+            arrowprops=dict(arrowstyle='->', lw=2, color='#374151'))
+
+# ---- Couche A : LLM / NLU ----
+A = FancyBboxPatch((0.7, 6.5), 12.6, 2.05, boxstyle="round,pad=0.2",
+                   facecolor='#FEF3C7', edgecolor='#B45309', linewidth=1.8)
+ax.add_patch(A)
+ax.text(7, 8.20, "Couche A : Comprehension du langage  (LLM, NLU)",
+        ha='center', fontsize=12, fontweight='bold', color='#92400E')
+
+# Extraction tasks (3 columns)
+tasks = [
+    ("Identification\ndu role",         1.5),
+    ("Extraction\ndu montant",          5.5),
+    ("Justification\nmetier",           9.5),
+]
+for label, x in tasks:
+    box = FancyBboxPatch((x, 6.95), 3.0, 0.85, boxstyle="round,pad=0.08",
+                         facecolor='#FFFBEB', edgecolor='#B45309', linewidth=1)
+    ax.add_patch(box)
+    ax.text(x + 1.5, 7.37, label, ha='center', va='center',
+            fontsize=9.5, color='#78350F', fontweight='bold')
+
+ax.text(7, 6.65,
+        "Sortie : tuple structure (role, amount, contexte)        |        ⚠ inference probabiliste, sortie non garantie",
+        ha='center', fontsize=9, color='#78350F', style='italic')
+
+ax.annotate('', xy=(7, 6.0), xytext=(7, 6.5),
+            arrowprops=dict(arrowstyle='->', lw=2.2, color='#374151'))
+
+# ---- Couche B : moteur deterministe ----
+B = FancyBboxPatch((0.7, 3.7), 12.6, 2.3, boxstyle="round,pad=0.2",
+                   facecolor='#D1FAE5', edgecolor='#047857', linewidth=2.2)
+ax.add_patch(B)
+ax.text(7, 5.65, "Couche B : Decision  (Moteur deterministe)",
+        ha='center', fontsize=12.5, fontweight='bold', color='#064E3B')
+
+# Inner: rules + engine + decision
+inner_blocks = [
+    ("PolicyRule",   "ensemble\nordonne",       1.3, "#A7F3D0"),
+    ("PolicyEngine", "first-match\nsemantics",  5.7, "#A7F3D0"),
+    ("Decision",     "ALLOW / DENY /\nESCALATE", 10.1, "#A7F3D0"),
+]
+for label, sub, x, fc in inner_blocks:
+    box = FancyBboxPatch((x, 4.05), 2.7, 1.25, boxstyle="round,pad=0.1",
+                         facecolor=fc, edgecolor='#047857', linewidth=1.2)
+    ax.add_patch(box)
+    ax.text(x + 1.35, 4.85, label, ha='center', va='center',
+            fontsize=10, fontweight='bold', color='#064E3B')
+    ax.text(x + 1.35, 4.35, sub, ha='center', va='center',
+            fontsize=8.5, color='#065F46', style='italic')
+
+for x1, x2 in [(4.0, 5.7), (8.4, 10.1)]:
+    ax.annotate('', xy=(x2, 4.65), xytext=(x1, 4.65),
+                arrowprops=dict(arrowstyle='->', lw=1.5, color='#064E3B'))
+
+ax.text(7, 3.85,
+        "Garanties : determinisme  |  tracabilite  |  fail-safe  |  latence 0,025 ms  |  100% resistance aux 6 bypass universels",
+        ha='center', fontsize=8.8, color='#065F46', fontweight='bold')
+
+ax.annotate('', xy=(7, 3.20), xytext=(7, 3.7),
+            arrowprops=dict(arrowstyle='->', lw=2.2, color='#374151'))
+
+# ---- Couche C : audit + supervision humaine ----
+C = FancyBboxPatch((0.7, 1.05), 12.6, 2.15, boxstyle="round,pad=0.2",
+                   facecolor='#DBEAFE', edgecolor='#1D4ED8', linewidth=1.8)
+ax.add_patch(C)
+ax.text(7, 2.85, "Couche C : Audit et supervision humaine",
+        ha='center', fontsize=12, fontweight='bold', color='#1E3A8A')
+
+audit_blocks = [
+    ("ALLOW / DENY",     "registre d'audit\nimmutable",  1.5, "#DBEAFE", "#1D4ED8"),
+    ("ESCALATE",         "revue humaine\nobligatoire",   5.5, "#FEF3C7", "#B45309"),
+    ("Conformite",       "AI Act 2024/1689\n(haut risque)", 9.5, "#FEE2E2", "#B91C1C"),
+]
+for label, sub, x, fc, ec in audit_blocks:
+    box = FancyBboxPatch((x, 1.30), 3.0, 1.18, boxstyle="round,pad=0.08",
+                         facecolor=fc, edgecolor=ec, linewidth=1)
+    ax.add_patch(box)
+    ax.text(x + 1.5, 2.05, label, ha='center', va='center',
+            fontsize=10, fontweight='bold', color=ec)
+    ax.text(x + 1.5, 1.55, sub, ha='center', va='center',
+            fontsize=8.5, color=ec, style='italic')
+
+# ---- Footer banner ----
+foot = FancyBboxPatch((0.7, 0.10), 12.6, 0.65, boxstyle="round,pad=0.1",
+                     facecolor='#F3F4F6', edgecolor='#374151', linewidth=1)
+ax.add_patch(foot)
+ax.text(7, 0.42,
+        "Principe : separer la couche probabiliste (A) de la couche decisionnelle (B), avec verification independante (C)",
+        ha='center', fontsize=10, fontweight='bold', color='#1F2937')
+
+plt.tight_layout()
+plt.savefig("statistical_charts/25_pipeline_three_layer.png", dpi=300, bbox_inches="tight")
+print("✅ 25_pipeline_three_layer.png")
+plt.close()
+
+
 print("\n✅ All architecture diagrams generated in statistical_charts/")
